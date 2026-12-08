@@ -15,12 +15,12 @@ from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-from edi_856_asn_guard.advice_parser import parse_advice
-from edi_856_asn_guard.asn_validator import validate_856
-from edi_856_asn_guard.models import AdviceReport, LicenseStatus, RetailerProfile, ThreeWayMatchReport, ValidationReport
-from edi_856_asn_guard.storage import GuardStorage
-from edi_856_asn_guard.three_way_match import run_three_way_match
-from edi_856_asn_guard.ui import UI_CSS, UI_HTML, UI_JS
+from edi856_guard.advice_parser import parse_advice
+from edi856_guard.asn_validator import validate_856
+from edi856_guard.models import AdviceReport, LicenseStatus, RetailerProfile, ThreeWayMatchReport, ValidationReport
+from edi856_guard.storage import GuardStorage
+from edi856_guard.three_way_match import run_three_way_match
+from edi856_guard.ui import UI_CSS, UI_HTML, UI_JS
 
 CSP_POLICY = (
     "default-src 'self'; "
@@ -232,7 +232,7 @@ def create_app(db_path: str | Path = "edi_asn_guard.db") -> FastAPI:
                 "id": rpc_id,
                 "result": {
                     "protocolVersion": "2024-11-05",
-                    "serverInfo": {"name": "edi-856-asn-guard", "version": "1.0.0"},
+                    "serverInfo": {"name": "edi856-guard", "version": "1.0.0"},
                     "capabilities": {"tools": {}},
                 },
             }

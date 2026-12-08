@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from edi_856_asn_guard.gs1 import validate_gtin_by_qualifier, validate_sscc18
-from edi_856_asn_guard.models import (
+from edi856_guard.gs1 import validate_gtin_by_qualifier, validate_sscc18
+from edi856_guard.models import (
     Finding,
     RetailerProfile,
     Severity,
@@ -14,8 +14,8 @@ from edi_856_asn_guard.models import (
     ValidationReport,
     X12Segment,
 )
-from edi_856_asn_guard.storage import GuardStorage
-from edi_856_asn_guard.x12_parser import parse_x12_envelope
+from edi856_guard.storage import GuardStorage
+from edi856_guard.x12_parser import parse_x12_envelope
 
 ALLOWED_BSN01 = {"00", "05", "07"}
 ALLOWED_BSN05 = {"0001", "0002"}
@@ -736,7 +736,7 @@ def to_sarif(report: ValidationReport, target_uri: str = "input.edi") -> dict[st
             {
                 "tool": {
                     "driver": {
-                        "name": "edi-856-asn-guard",
+                        "name": "edi856-guard",
                         "version": "1.0.0",
                     }
                 },

@@ -12,9 +12,9 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore", DeprecationWarning)
     from fastapi.testclient import TestClient
 
-from edi_856_asn_guard.api import create_app, sign_offline_license_token
-from edi_856_asn_guard.cli import main as cli_main
-from edi_856_asn_guard.gs1 import compute_gs1_check_digit
+from edi856_guard.api import create_app, sign_offline_license_token
+from edi856_guard.cli import main as cli_main
+from edi856_guard.gs1 import compute_gs1_check_digit
 
 
 def _valid_856() -> str:

@@ -1,31 +1,47 @@
-# EDI 856 ASN Guard
+# `edi856-guard`
 
-Zero-deviation **ASC X12 856 Ship Notice/Manifest** pre-flight validator, **GS1 General Specifications (Release 24+)** Modulo-10 `SSCC-18` / `GTIN` verifier, **3-Way Match** (`850` PO <-> `856` ASN <-> `810` Invoice) engine, and **824/997** rejection translator.
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-## Key Capabilities
-- **ASC X12 Envelope (`004010` / `005010`):** Fixed 106-character `ISA` parsing, `ISA13 == IEA02`, `IEA01 == GS` count, `GS06 == GE02`, `GE01 == ST` count, `ST02 == SE02`, and `SE01` exact segment count.
-- **856 Hierarchical Tree (`HL`) & Segment Validation:** `BSN01..05` (`0001` Pick-and-Pack `S->O->[T->]P->I` and `0002` Standard CartonPack `S->O->I->P`), sequential `HL01`, zero orphans/cycles, `HL04` child code, `CTT01 == HL` count, `TD1`, `TD5`, `REF`, `DTM`, `N1`, `PRF`, `LIN`, `SN1`, `MAN`.
-- **GS1 Modulo-10 & 90-Day SSCC-18 Uniqueness:** Exact right-to-left `3, 1, 3, 1` check digit verification for `SSCC-18`, `GTIN-8`, `GTIN-12`, `GTIN-13`, `GTIN-14`, plus SQLite WAL 90-day cross-shipment duplicate detection.
-- **3-Way Match & Retailer Profiles:** `walmart_sqep`, `target`, `kroger`, `homedepot`, `generic`.
-- **824 / 997 Advice Parser:** Translates `OTI`/`TED`/`NTE` and `AK1`/`AK2`/`AK5`/`AK9` into plain-English chargeback risk and exact segment fixes.
-- **Zero-Build Strict-CSP Web UI, REST API, SARIF v2.1.0, MCP JSON-RPC 2.0, and Rust 2021 Core.**
+**ASC X12 856 ASN & GS1 SSCC-18 Guard** — Prevent costly retail chargebacks from broken ASC X12 856 ASNs. Enforces GS1 Mod-10 SSCC-18/GTIN check digits, 3-way PO/ASN/Invoice matching, and 824/997 advice parsing.
 
-## Quick Start
+## Why This Exists
+
+Big-box retailers levy automatic per-pallet chargebacks when an ASC X12 856 Advance Ship Notice has an invalid SSCC-18 check digit, HL hierarchy mismatch, or PO quantity drift. Catching defects only after 824/997 rejection is already too late.
+
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-# Validate one or more EDI files (auto-detects 850/856/810/824/997)
-edi-856-guard check shipment.856 --retailer walmart_sqep
-
-# Run 3-way match across PO, ASN, and Invoice
-edi-856-guard match po.850 asn.856 inv.810 --retailer walmart_sqep
-
-# Export SARIF v2.1.0 for CI/CD
-edi-856-guard check shipment.856 --sarif
-
-# Start Web UI & API server
-edi-856-guard serve --host 127.0.0.1 --port 8080
+pip install -e .
+edi856-guard verify-license --json
+python examples/quickstart.py
 ```
 
-## Licensing
-- **Seed Tier (Free, Apache-2.0):** Organizations with `< 200` employees (`EDI_GUARD_ENFORCE_LICENSE=0` default).
-- **Commercial Production Tier ($179.00/mo):** See [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) (`EDI_GUARD_ENFORCE_LICENSE=1`, `X-Edi-Guard-License` header, Paddle `HMAC-SHA256` webhooks, and offline signed tokens).
+Key capabilities:
+
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **Pure Safe Rust Acceleration:** Uses `#![forbid(unsafe_code)]` Rust core with automatic Python fallback.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/edi856_guard/__init__.py`: Public Python API (21 exported symbols).
+- `src/edi856_guard/cli.py`: CLI entrypoint supporting `check, match, advice, serve, verify-license, benchmark` subcommands.
+- `rust/`: Pure Safe Rust (`#![forbid(unsafe_code)]`) crate for hot-path checks.
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not an AS2/VAN Transport:** Validates and matches X12 payloads locally; it does not transmit EDI envelopes over AS2, SFTP, or VANs.
+- **Not a Full ERP/WMS:** Replaces manual pre-flight ASN checks rather than managing warehouse inventory or invoicing.
+- **Not a Custom Mapping Studio:** Enforces deterministic X12 856, GS1 check-digit, and 3-way match rules.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from edi_856_asn_guard.advice_parser import parse_advice
-from edi_856_asn_guard.gs1 import compute_gs1_check_digit
-from edi_856_asn_guard.models import RetailerProfile
-from edi_856_asn_guard.three_way_match import run_three_way_match
+from edi856_guard.advice_parser import parse_advice
+from edi856_guard.gs1 import compute_gs1_check_digit
+from edi856_guard.models import RetailerProfile
+from edi856_guard.three_way_match import run_three_way_match
 
 
 def _upc(base11: str) -> str:

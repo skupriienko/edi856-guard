@@ -11,14 +11,14 @@ from pathlib import Path
 
 import uvicorn
 
-from edi_856_asn_guard.advice_parser import parse_advice
-from edi_856_asn_guard.api import create_app, verify_license_token
-from edi_856_asn_guard.asn_validator import to_sarif, validate_856
-from edi_856_asn_guard.gs1 import compute_gs1_check_digit
-from edi_856_asn_guard.models import RetailerProfile, TransactionType
-from edi_856_asn_guard.storage import GuardStorage
-from edi_856_asn_guard.three_way_match import run_three_way_match
-from edi_856_asn_guard.x12_parser import detect_transaction_type
+from edi856_guard.advice_parser import parse_advice
+from edi856_guard.api import create_app, verify_license_token
+from edi856_guard.asn_validator import to_sarif, validate_856
+from edi856_guard.gs1 import compute_gs1_check_digit
+from edi856_guard.models import RetailerProfile, TransactionType
+from edi856_guard.storage import GuardStorage
+from edi856_guard.three_way_match import run_three_way_match
+from edi856_guard.x12_parser import detect_transaction_type
 
 
 def _collect_files(paths: list[str]) -> list[Path]:

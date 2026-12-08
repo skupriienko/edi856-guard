@@ -10,13 +10,13 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore", DeprecationWarning)
     from fastapi.testclient import TestClient
 
-from edi_856_asn_guard.api import create_app
-from edi_856_asn_guard.asn_validator import validate_856
-from edi_856_asn_guard.cli import main as cli_main
-from edi_856_asn_guard.gs1 import compute_gs1_check_digit, validate_gtin_by_qualifier
-from edi_856_asn_guard.models import RetailerProfile, Severity
-from edi_856_asn_guard.storage import GuardStorage
-from edi_856_asn_guard.x12_parser import parse_x12_envelope
+from edi856_guard.api import create_app
+from edi856_guard.asn_validator import validate_856
+from edi856_guard.cli import main as cli_main
+from edi856_guard.gs1 import compute_gs1_check_digit, validate_gtin_by_qualifier
+from edi856_guard.models import RetailerProfile, Severity
+from edi856_guard.storage import GuardStorage
+from edi856_guard.x12_parser import parse_x12_envelope
 
 
 def _wrap(body: list[str], st_code: str = "856", gs_func: str = "SH", version: str = "005010") -> str:

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from edi_856_asn_guard.models import AdviceItem, AdviceReport, Finding, Severity, TransactionType
-from edi_856_asn_guard.x12_parser import detect_transaction_type, parse_x12_envelope
+from edi856_guard.models import AdviceItem, AdviceReport, Finding, Severity, TransactionType
+from edi856_guard.x12_parser import detect_transaction_type, parse_x12_envelope
 
 OTI_STATUS_MAP: dict[str, tuple[str, str]] = {
     "AA": ("ACCEPTED", "Low - Transaction accepted without errors."),

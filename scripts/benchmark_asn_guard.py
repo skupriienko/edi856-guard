@@ -5,9 +5,9 @@ from __future__ import annotations
 import statistics
 import time
 
-from edi_856_asn_guard.asn_validator import validate_856
-from edi_856_asn_guard.gs1 import compute_gs1_check_digit
-from edi_856_asn_guard.models import RetailerProfile
+from edi856_guard.asn_validator import validate_856
+from edi856_guard.gs1 import compute_gs1_check_digit
+from edi856_guard.models import RetailerProfile
 
 
 def build_sample_856() -> str:

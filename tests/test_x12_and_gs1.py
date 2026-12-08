@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from edi_856_asn_guard.gs1 import (
+from edi856_guard.gs1 import (
     compute_gs1_check_digit,
     normalize_sscc18,
     validate_gtin_by_qualifier,
     validate_sscc18,
     verify_gs1_check_digit,
 )
-from edi_856_asn_guard.models import TransactionType
-from edi_856_asn_guard.x12_parser import detect_transaction_type, parse_x12_envelope
+from edi856_guard.models import TransactionType
+from edi856_guard.x12_parser import detect_transaction_type, parse_x12_envelope
 
 
 def _make_isa(

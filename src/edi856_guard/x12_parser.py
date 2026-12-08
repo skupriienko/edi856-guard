@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from edi_856_asn_guard.models import (
+from edi856_guard.models import (
     Finding,
     Severity,
     TransactionType,

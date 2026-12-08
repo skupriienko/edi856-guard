@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from edi_856_asn_guard.models import Finding, RetailerProfile, Severity, ThreeWayMatchReport
-from edi_856_asn_guard.x12_parser import parse_x12_envelope
+from edi856_guard.models import Finding, RetailerProfile, Severity, ThreeWayMatchReport
+from edi856_guard.x12_parser import parse_x12_envelope
 
 
 @dataclass

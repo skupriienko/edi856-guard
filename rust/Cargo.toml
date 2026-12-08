@@ -1,10 +1,10 @@
 [package]
-name = "edi-856-asn-guard-core"
-version = "1.0.0"
+name = "edi856-guard-core"
+version = "1.0.1"
 edition = "2021"
 license = "Apache-2.0"
 description = "Zero-dependency ASC X12 envelope tokenizer, GS1 Mod-10 SSCC-18/GTIN verifier, and HL tree cycle/orphan verifier."
 
 [lib]
-name = "edi_856_asn_guard_core"
+name = "edi856_guard_core"
 path = "src/lib.rs"

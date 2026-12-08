@@ -1,6 +1,6 @@
 # Commercial License & Service Level Agreement (Common Paper SLA v1.0)
 
-This Commercial License governs enterprise deployments of **EDI 856 ASN Guard** (`edi-856-asn-guard`) beyond the free Seed Tier.
+This Commercial License governs enterprise deployments of **EDI 856 ASN Guard** (`edi856-guard`) beyond the free Seed Tier.
 
 ## 1. Tiers & Pricing
 - **Seed Tier (Free / Apache-2.0):** Free for organizations with **< 200 employees** (`EDI_GUARD_ENFORCE_LICENSE=0` default). Includes full local CLI, X12 856/850/810/824/997 validation, GS1 Modulo-10 verification, and SQLite WAL 90-day SSCC-18 uniqueness tracking.

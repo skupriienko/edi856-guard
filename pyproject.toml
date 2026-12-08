@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "edi-856-asn-guard"
-version = "1.0.0"
-description = "Zero-deviation ASC X12 856 ASN validator, GS1 Mod-10 SSCC-18/GTIN guard, 3-way PO/ASN/Invoice matcher, and 824/997 advice parser."
+name = "edi856-guard"
+version = "1.0.1"
+description = "Prevent costly retail chargebacks from broken ASC X12 856 ASNs. Enforces GS1 Mod-10 SSCC-18/GTIN check digits, 3-way PO/ASN/Invoice matching, and 824/997 advice parsing."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
@@ -19,14 +19,15 @@ dependencies = [
 ]
 
 [project.scripts]
-edi-856-guard = "edi_856_asn_guard.cli:main"
-edi-asn-check = "edi_856_asn_guard.cli:main"
+edi856-guard = "edi856_guard.cli:main"
+edi-856-guard = "edi856_guard.cli:main"
+edi-asn-check = "edi856_guard.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-edi_856_asn_guard = ["py.typed"]
+edi856_guard = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -45,3 +46,7 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 mypy_path = "src"
+
+[tool.mutmut]
+paths_to_mutate = ["src/edi856_guard"]
+tests_dir = ["tests"]

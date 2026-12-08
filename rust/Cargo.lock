@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "edi-856-asn-guard-core"
-version = "1.0.0"
+name = "edi856-guard-core"
+version = "1.0.1"

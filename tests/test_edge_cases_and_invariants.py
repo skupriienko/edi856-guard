@@ -3,9 +3,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from edi_856_asn_guard.asn_validator import validate_856
-from edi_856_asn_guard.gs1 import compute_gs1_check_digit, validate_sscc18
-from edi_856_asn_guard.storage import GuardStorage
+from edi856_guard.asn_validator import validate_856
+from edi856_guard.gs1 import compute_gs1_check_digit, validate_sscc18
+from edi856_guard.storage import GuardStorage
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

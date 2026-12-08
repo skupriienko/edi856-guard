@@ -10,7 +10,7 @@ ASC X12 is a positional delimiter-driven interchange format where the fixed 106-
 - **XSS / CSP Bypass in Web UI:** Untrusted EDI payloads echoed into DOM via `innerHTML` can execute scripts; strict CSP (`default-src 'self'`, zero inline scripts/styles) and `.textContent`-only rendering eliminate DOM XSS.
 
 ## 3. Engineering Trade-off & Design Choice
-- **Dual Python + Rust Core:** Python (`FastAPI`, `Pydantic v2`, `SQLite WAL`) provides rapid integration, CLI, REST, MCP JSON-RPC 2.0, and SARIF v2.1.0 output; a zero-dependency Rust 2021 crate (`edi-856-asn-guard-core`) provides memory-safe tokenization, GS1 Mod-10 verification, and `HL` cycle detection for high-throughput embedding.
+- **Dual Python + Rust Core:** Python (`FastAPI`, `Pydantic v2`, `SQLite WAL`) provides rapid integration, CLI, REST, MCP JSON-RPC 2.0, and SARIF v2.1.0 output; a zero-dependency Rust 2021 crate (`edi856-guard-core`) provides memory-safe tokenization, GS1 Mod-10 verification, and `HL` cycle detection for high-throughput embedding.
 - **SQLite WAL for 90-Day SSCC-18 Tracking:** Chosen over external Redis/Postgres to keep the Seed Tier zero-infrastructure and single-binary/single-file deployable while supporting concurrent readers and writers.
 
 ## 4. Language Runtime & Stdlib Implementation
