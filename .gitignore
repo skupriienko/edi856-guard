@@ -12,3 +12,11 @@ build/
 *.db-shm
 rust/target/
 .env
+
+.mutmut-cache
+mutants/
+target/
+.coverage
+htmlcov/
+.venv/
+venv/

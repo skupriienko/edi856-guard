@@ -25,7 +25,7 @@ from edi856_guard.storage import GuardStorage
 from edi856_guard.three_way_match import run_three_way_match
 from edi856_guard.x12_parser import detect_transaction_type, parse_x12_envelope
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "AdviceReport",

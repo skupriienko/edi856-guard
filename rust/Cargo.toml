@@ -1,6 +1,6 @@
 [package]
 name = "edi856-guard-core"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 license = "Apache-2.0"
 description = "Zero-dependency ASC X12 envelope tokenizer, GS1 Mod-10 SSCC-18/GTIN verifier, and HL tree cycle/orphan verifier."
